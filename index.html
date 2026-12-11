@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pastry Embassy — European Patisserie Café · Katy, TX</title>
+<meta name="description" content="Pastry Embassy is a European patisserie café in Katy, Texas. Custom cakes from ~$9/serving, tiered wedding cakes, corporate dessert tables, macarons, pastries and coffee. Grand opening 19 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7ecdd;--cream2:#fdf6ea;--burg:#5d0e20;--burg2:#74162b;--org:#e83a0c;--orange:#f07d00;--ink:#3d0a16;--mut:#7a5a52}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:auto}body{background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--org);color:#fff}img{display:block;max-width:100%}a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+#loader{position:fixed;inset:0;background:var(--burg);color:var(--cream);z-index:200;display:grid;place-items:center;transition:transform .8s cubic-bezier(.76,0,.24,1)}
+#loader.done{transform:translateY(-101%)}
+#loader .l-in{text-align:center}#loader .l-num{font-family:"Cormorant Garamond",serif;font-size:clamp(70px,14vw,150px);font-weight:300;line-height:1;color:var(--org)}
+#loader p{letter-spacing:.35em;font-size:11px;text-transform:uppercase;margin-top:10px}
+header{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:flex-start;justify-content:space-between;padding:18px clamp(16px,3vw,40px);pointer-events:none}
+header>*{pointer-events:auto}
+.badges{display:flex}.badge{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:600;background:var(--cream)}
+.badge.on{background:var(--org);border-color:var(--org);color:#fff;margin-left:-6px}
+.logo{text-align:center;text-decoration:none;line-height:.85;position:absolute;left:50%;transform:translateX(-50%);top:14px}
+.logo .crown{color:var(--org);font-size:22px;line-height:1}
+.logo b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(24px,3.4vw,38px);letter-spacing:.14em;display:block}
+.logo i{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--org);font-size:clamp(17px,2vw,24px);letter-spacing:.08em}
+.menuwrap{display:flex;align-items:center}
+#menuBtn{border:1px solid var(--ink);background:rgba(247,236,221,.85);backdrop-filter:blur(6px);border-radius:999px;padding:10px 22px;font:600 11px Inter;letter-spacing:.18em;cursor:pointer}
+#menuBtn:hover{background:var(--ink);color:var(--cream)}
+.menudot{width:34px;height:34px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;margin-left:-8px;font-size:16px;border:0;cursor:pointer;z-index:1}
+#overlay{position:fixed;inset:0;background:var(--burg);color:var(--cream);z-index:95;display:flex;flex-direction:column;justify-content:center;padding:90px clamp(24px,7vw,110px);clip-path:circle(0 at calc(100% - 60px) 40px);transition:clip-path .85s cubic-bezier(.76,0,.24,1);visibility:hidden}
+#overlay.open{clip-path:circle(150% at calc(100% - 60px) 40px);visibility:visible}
+#overlay a.big{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,8vw,96px);font-weight:300;line-height:1.08;text-decoration:none;text-transform:uppercase;width:max-content;max-width:100%}
+#overlay a.big:hover{color:var(--org);font-style:italic}
+#overlay .o-meta{margin-top:36px;font-size:14px;color:#e8cdbd}#overlay .o-meta a{color:#fff;font-weight:600}
+#closeBtn{position:absolute;top:20px;right:24px;background:none;border:1px solid var(--cream);color:var(--cream);border-radius:999px;padding:10px 22px;font:600 11px Inter;letter-spacing:.18em;cursor:pointer}
+/* HERO — burgundy dome + rotating type + floating tilted products, after the reference */
+.hero{position:relative;min-height:100svh;overflow:hidden;padding-top:120px}
+.hero-copy{position:relative;z-index:5;text-align:center;padding:2vh 20px 0}
+.hero-copy .kicker{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--org);font-weight:700}
+.hero-copy h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(52px,9.5vw,138px);line-height:.92;text-transform:uppercase;margin-top:14px}
+.hero-copy h1 em{font-style:italic;text-transform:none;color:var(--burg2)}
+.hero-copy p.sub{max-width:520px;margin:18px auto 0;color:var(--mut);font-size:16px;line-height:1.65}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:15px 30px;font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);cursor:pointer;transition:.3s;background:transparent;color:var(--ink)}
+.btn.solid{background:var(--org);border-color:var(--org);color:#fff}.btn.solid:hover{background:var(--burg);border-color:var(--burg)}
+.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.dome-wrap{position:absolute;left:50%;bottom:-58vw;transform:translateX(-50%);width:min(118vw,1500px);aspect-ratio:1;z-index:1}
+.dome{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 18%,var(--burg2),var(--burg) 62%)}
+.ring{position:absolute;inset:2.5%;animation:spin 46s linear infinite}
+.ring text{font-family:"Cormorant Garamond",serif;font-size:44px;letter-spacing:10px;fill:var(--org);text-transform:uppercase}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{position:absolute;z-index:4;border-radius:16px;overflow:hidden;box-shadow:0 34px 60px -22px rgba(61,10,22,.5);will-change:transform}
+.float img{width:100%;height:100%;object-fit:cover}
+.float figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-family:"Cormorant Garamond",serif;font-size:24px;background:linear-gradient(transparent,rgba(40,4,12,.72))}
+.f1{width:clamp(150px,19vw,280px);aspect-ratio:.74;left:5vw;bottom:12vh;transform:rotate(-13deg)}
+.f2{width:clamp(190px,24vw,350px);aspect-ratio:.74;left:50%;margin-left:calc(clamp(190px,24vw,350px)/-2);bottom:3vh;transform:rotate(5deg);z-index:5}
+.f3{width:clamp(140px,17vw,250px);aspect-ratio:.74;right:6vw;bottom:15vh;transform:rotate(11deg)}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:6;font-family:"Cormorant Garamond",serif;letter-spacing:.32em;font-size:12px;text-transform:uppercase;color:var(--cream);text-decoration:none;white-space:nowrap}
+.scrollcue:after{content:"◆";display:block;text-align:center;color:var(--org);font-size:9px;margin-top:7px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.opening{position:absolute;top:118px;right:clamp(16px,3vw,40px);z-index:6;text-align:right;font-size:11px;letter-spacing:.22em;text-transform:uppercase;line-height:1.9}
+.opening b{color:var(--org);font-size:13px}
+/* SHOWCASE — huge orange serif, product overlapping centre */
+.showcase{position:relative;padding:16vh 5vw 12vh;text-align:center;overflow:hidden}
+.showcase h2{font-family:"Cormorant Garamond",serif;font-weight:400;color:var(--org);font-size:clamp(58px,11.5vw,178px);line-height:.95;text-transform:uppercase;position:relative;z-index:1}
+.showcase .stage{position:relative;z-index:2;width:clamp(210px,27vw,380px);aspect-ratio:.78;margin:clamp(-120px,-8vw,-40px) auto 0;transform:rotate(-9deg);border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -25px rgba(61,10,22,.55)}
+.showcase .stage img{width:100%;height:100%;object-fit:cover}
+.show-meta{display:flex;justify-content:space-between;max-width:1180px;margin:34px auto 0;text-align:left}
+.show-meta div{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2.4vw,30px);line-height:1.15}
+.show-meta div:last-child{text-align:right}
+.show-nav{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:34px}
+.arrow{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:transparent;font-size:19px;cursor:pointer;transition:.3s}
+.arrow:hover{background:var(--org);border-color:var(--org);color:#fff}
+.dots{display:flex;gap:8px}.dot{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--burg);background:transparent;cursor:pointer;padding:0}
+.dot.on{background:var(--org);border-color:var(--org)}
+/* sections */
+section{position:relative}
+.sec-head{padding:12vh 6vw 6vh;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.sec-head .kick{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--org);font-weight:700}
+.sec-head h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(46px,7.5vw,104px);line-height:.95;text-transform:uppercase;margin-top:12px}
+.sec-head h2 em{font-style:italic;text-transform:none;color:var(--burg2)}
+.sec-head p{max-width:400px;color:var(--mut);line-height:1.7;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 6vw 12vh}
+.card{background:var(--cream2);border:1px solid #ead9c4;border-radius:18px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 30px 50px -24px rgba(61,10,22,.4)}
+.card .ph{aspect-ratio:1.25;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .ph img{transform:scale(1.07)}
+.card .bd{padding:22px 24px 26px}.card h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:32px;line-height:1.05}
+.card p{color:var(--mut);font-size:14.5px;line-height:1.65;margin-top:8px}
+.card .tag{display:inline-block;margin-top:16px;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--org)}
+/* gallery peek slider */
+.gallery{padding-bottom:13vh;overflow:hidden}
+.g-track{display:flex;gap:18px;overflow-x:auto;padding:6px 6vw 22px;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.g-track::-webkit-scrollbar{display:none}
+.g-item{flex:0 0 min(72vw,880px);aspect-ratio:1.55;border-radius:14px;overflow:hidden;scroll-snap-align:center;position:relative}
+.g-item img{width:100%;height:100%;object-fit:cover}
+.g-item figcaption{position:absolute;left:22px;bottom:18px;color:#fff;font-family:"Cormorant Garamond",serif;font-size:30px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.g-nav{display:flex;gap:12px;justify-content:center}
+/* orange numbered cards */
+.cakes{background:var(--orange);padding:11vh 4vw 13vh}
+.cakes .sec-head{padding:0 2vw 6vh}.cakes .sec-head h2{color:#fff}.cakes .sec-head h2 em{color:var(--burg)}
+.cakes .kick{color:var(--burg)!important}.cakes .sec-head p{color:#ffe9d2}
+.ncard{background:#fff;border-radius:16px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(240px,38%) 1fr;gap:clamp(22px,4vw,60px);margin-bottom:22px}
+.ncard .ph{border-radius:12px;overflow:hidden;min-height:340px}.ncard .ph img{width:100%;height:100%;object-fit:cover}
+.ncard .num{font-family:"Cormorant Garamond",serif;font-weight:400;color:var(--org);font-size:clamp(64px,8vw,118px);line-height:.9}
+.ncard h3{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--org);text-transform:uppercase;font-size:clamp(28px,3.4vw,44px);line-height:1.08;margin-top:8vh}
+.ncard .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
+.ncard h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--org);margin-bottom:8px}
+.ncard .cols p,.ncard .price{font-size:14.5px;line-height:1.65;color:#4c3a34}
+.ncard .price{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--burg);margin-top:6px}
+.calc{margin-top:26px;background:var(--cream);border-radius:12px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.calc label{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.calc input[type=range]{accent-color:var(--org);width:min(240px,60vw)}
+.calc output{font-family:"Cormorant Garamond",serif;font-size:32px;color:var(--burg)}
+.calc small{width:100%;color:var(--mut)}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);padding:13vh 6vw;align-items:center}
+.about .ph{border-radius:220px 220px 18px 18px;overflow:hidden;aspect-ratio:.82}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.about h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(44px,6.5vw,88px);line-height:.98;text-transform:uppercase}
+.about h2 em{font-style:italic;text-transform:none;color:var(--org)}
+.about p{color:var(--mut);line-height:1.8;margin-top:22px;font-size:16px;max-width:540px}
+.sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:38px;color:var(--burg);margin-top:26px}
+.facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:30px;border-top:1px solid #e4cfb4;padding-top:24px}
+.facts div b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;display:block;color:var(--org)}
+.facts div span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+/* order */
+.order{background:var(--burg);color:var(--cream);padding:13vh 6vw}
+.order .kick{color:var(--orange);font-size:11px;letter-spacing:.4em;text-transform:uppercase;font-weight:700}
+.order h2{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(50px,8.5vw,120px);line-height:.95;text-transform:uppercase;margin-top:14px}
+.order h2 em{font-style:italic;text-transform:none;color:var(--orange)}
+.order-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(34px,6vw,90px);margin-top:7vh}
+.order .lead{color:#e8cdbd;line-height:1.8;font-size:16px;max-width:440px}
+.phone-big{display:inline-block;margin-top:30px;font-family:"Cormorant Garamond",serif;font-size:clamp(36px,4.6vw,58px);color:#fff;text-decoration:none;border-bottom:2px solid var(--org);padding-bottom:4px}
+.phone-big:hover{color:var(--orange)}
+.order .note{margin-top:22px;font-size:13.5px;color:#cfae9c;line-height:1.7}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}
+.field label{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e8cdbd}
+.field input,.field select,.field textarea{background:rgba(247,236,221,.07);border:1px solid rgba(247,236,221,.35);border-radius:12px;padding:15px 16px;color:#fff;font:400 15px Inter;width:100%}
+.field select option{color:#222}.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+form .btn{grid-column:1/-1;justify-content:center}
+#formMsg{grid-column:1/-1;display:none;background:rgba(240,125,0,.16);border:1px solid var(--orange);border-radius:12px;padding:16px 18px;line-height:1.65;font-size:14.5px}
+#formMsg a{color:#fff;font-weight:700}
+footer{background:var(--burg);color:var(--cream);border-top:1px solid rgba(247,236,221,.18);padding:60px 6vw 34px;overflow:hidden}
+.foot-big{font-family:"Cormorant Garamond",serif;font-weight:300;text-transform:uppercase;font-size:clamp(56px,12.5vw,190px);line-height:.9;text-align:center;white-space:nowrap}
+.foot-big em{font-style:italic;text-transform:none;color:var(--orange)}
+.foot-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;font-size:13px;color:#cfae9c}
+.foot-row a{color:var(--cream);text-decoration:none}.foot-row a:hover{color:var(--orange)}
+.reveal{opacity:0;transform:translateY(44px)}
+@media(prefers-reduced-motion:reduce){.ring,.scrollcue:after{animation:none}.reveal{opacity:1;transform:none}}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.about,.order-grid{grid-template-columns:1fr}.ncard{grid-template-columns:1fr}.ncard .ph{min-height:260px;aspect-ratio:1.4}.ncard h3{margin-top:10px}}
+@media(max-width:640px){
+ .grid{grid-template-columns:1fr}.opening{display:none}.badges{display:none}
+ .logo b{font-size:23px}.hero{padding-top:104px;min-height:100svh}
+ .hero-copy h1{font-size:56px}.hero-copy p.sub{font-size:15px;padding:0 6px}
+ .f1{left:-8vw;bottom:19vh;width:138px}.f3{right:-9vw;bottom:23vh;width:128px}.f2{width:196px;margin-left:-98px;bottom:5vh}
+ .dome-wrap{width:190vw;bottom:-118vw}
+ .showcase{padding-top:12vh}.showcase h2{font-size:64px}.showcase .stage{width:216px;margin-top:-46px}
+ .show-meta div{font-size:19px}form{grid-template-columns:1fr}.g-item{flex-basis:86vw;aspect-ratio:1.1}
+ .foot-big{white-space:normal}.ncard .cols{grid-template-columns:1fr}
+}
+</style></head><body>
+<div id="loader" aria-hidden="true"><div class="l-in"><div class="l-num" id="loadNum">0%</div><p>Pastry Embassy · Katy</p></div></div>
+
+<header>
+ <div class="badges" aria-hidden="true"><span class="badge">TX</span><span class="badge on">EN</span></div>
+ <a class="logo" href="#top" aria-label="Pastry Embassy home"><span class="crown">♛</span><b>PASTRY</b><i>Embassy</i></a>
+ <div class="menuwrap"><button id="menuBtn" aria-expanded="false">MENU</button><button class="menudot" id="menuDot" aria-label="Open menu">+</button></div>
+</header>
+<nav id="overlay" aria-label="Site menu">
+ <button id="closeBtn">CLOSE ×</button>
+ <a class="big" href="#cafe">The Café</a><a class="big" href="#menu-highlights">Menu</a>
+ <a class="big" href="#cakes">Custom Cakes</a><a class="big" href="#gallery">Gallery</a>
+ <a class="big" href="#about">About</a><a class="big" href="#order">Order</a>
+ <p class="o-meta">Pastry Embassy · Katy, Texas · Grand opening 19 December 2026<br>Call <a href="tel:+12814060122">(281) 406-0122</a></p>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+ <div class="opening">Grand opening<br><b>19 Dec 2026</b><br>Katy · Texas</div>
+ <div class="hero-copy">
+  <p class="kicker">European Patisserie Café — Katy, TX</p>
+  <h1>A little embassy<br>of <em>European pastry</em></h1>
+  <p class="sub">Macarons, pastries and coffee in the café — and custom cakes, tiered wedding cakes and dessert tables made to order.</p>
+  <div class="hero-ctas"><a class="btn solid" href="#order">Order a cake</a><a class="btn ghost" href="tel:+12814060122">Call (281) 406-0122</a></div>
+ </div>
+ <div class="dome-wrap" aria-hidden="true"><div class="dome"></div>
+  <svg class="ring" viewBox="0 0 1000 1000"><defs><path id="circ" d="M500,500 m-430,0 a430,430 0 1,1 860,0 a430,430 0 1,1 -860,0"/></defs>
+  <text><textPath href="#circ">Fresh · European · Pastry · Katy · Texas · Fresh · European · Pastry ·</textPath></text></svg>
+ </div>
+ <figure class="float f1" data-float><img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=700&q=80&auto=format&fit=crop" alt="Colourful French macarons"><figcaption>Macarons</figcaption></figure>
+ <figure class="float f2" data-float><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80&auto=format&fit=crop" alt="Strawberry cream cake slice"><figcaption>Custom cakes</figcaption></figure>
+ <figure class="float f3" data-float><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=80&auto=format&fit=crop" alt="Cup of coffee with latte art"><figcaption>Coffee</figcaption></figure>
+ <a class="scrollcue" href="#cafe">Scroll to discover</a>
+</section>
+
+<!-- SHOWCASE -->
+<section class="showcase" id="cafe">
+ <h2 id="showTitle">Macarons<br>&amp; Coffee</h2>
+ <div class="stage" id="showStage"><img id="showImg" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=800&q=80&auto=format&fit=crop" alt="Pastel macarons"></div>
+ <div class="show-meta"><div id="showLeft">From the<br>café counter</div><div>Pastry Embassy<br>Katy — Texas</div></div>
+ <div class="show-nav"><button class="arrow" id="showPrev" aria-label="Previous showcase">←</button><div class="dots" id="showDots"></div><button class="arrow" id="showNext" aria-label="Next showcase">→</button></div>
+</section>
+
+<!-- MENU HIGHLIGHTS -->
+<section id="menu-highlights">
+ <div class="sec-head reveal"><div><p class="kick">The café counter</p><h2>Menu <em>highlights</em></h2></div>
+ <p>The everyday side of the Embassy: pastries and macarons to sit down with, and coffee to go with them. Call ahead and we will talk you through what is in the case.</p></div>
+ <div class="grid" id="menuGrid"></div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+ <div class="sec-head reveal"><div><p class="kick">Gallery</p><h2>From the <em>atelier</em></h2></div>
+ <p>Cakes, counters and coffee — a first look at the world opening in Katy on 19 December 2026. Drag or use the arrows.</p></div>
+ <div class="g-track" id="gTrack"></div>
+ <div class="g-nav"><button class="arrow" id="gPrev" aria-label="Previous photos">←</button><button class="arrow" id="gNext" aria-label="Next photos">→</button></div>
+</section>
+
+<!-- CAKES -->
+<section class="cakes" id="cakes">
+ <div class="sec-head reveal"><div><p class="kick">Made to order</p><h2>Custom <em>cakes</em></h2></div>
+ <p>Three ways to order from the Embassy — a cake for your table, a tiered centrepiece for your wedding, or a whole dessert table for your company.</p></div>
+
+ <article class="ncard reveal">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1000&q=80&auto=format&fit=crop" alt="Chocolate celebration cake"></div>
+  <div><div class="num">01.</div><h3>Custom Cakes<br>(Your Celebration)</h3>
+   <div class="cols"><div><h4>The idea</h4><p>A cake designed around your occasion — flavours, colours and finish agreed with you before we bake.</p></div>
+   <div><h4>Guide price</h4><p class="price">from ~$9 / serving</p><p>Final quote depends on size and design.</p></div></div>
+   <div class="calc"><label for="servings">Estimate servings</label>
+    <input type="range" id="servings" min="10" max="200" step="5" value="40">
+    <output id="calcOut">40 servings ≈ $360</output>
+    <small>Rough guide at ~$9 per serving — call <a href="tel:+12814060122">(281) 406-0122</a> for an exact quote.</small></div>
+  </div>
+ </article>
+
+ <article class="ncard reveal">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=1000&q=80&auto=format&fit=crop" alt="White tiered wedding cake"></div>
+  <div><div class="num">02.</div><h3>Custom Tiered<br>Wedding Cakes</h3>
+   <div class="cols"><div><h4>The idea</h4><p>Tiered wedding cakes built to your day — share your date, guest count and the look you love, and we shape the rest.</p></div>
+   <div><h4>Next step</h4><p>Send an enquiry below or call the café to start the conversation about your date.</p></div></div>
+   <p style="margin-top:28px"><a class="btn ghost" href="#order">Enquire about a wedding cake</a></p>
+  </div>
+ </article>
+
+ <article class="ncard reveal">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1000&q=80&auto=format&fit=crop" alt="Elegant event table setting"></div>
+  <div><div class="num">03.</div><h3>Corporate<br>Dessert Tables</h3>
+   <div class="cols"><div><h4>The idea</h4><p>A full dessert table for company events — cakes, macarons and pastries arranged as one spread for your guests.</p></div>
+   <div><h4>Next step</h4><p>Tell us the date and headcount and we will put together a table to match.</p></div></div>
+   <p style="margin-top:28px"><a class="btn ghost" href="#order">Plan a dessert table</a></p>
+  </div>
+ </article>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+ <div class="ph reveal"><img src="https://images.unsplash.com/photo-1556217477-d325251ece38?w=900&q=80&auto=format&fit=crop" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900&q=80&auto=format&fit=crop'" alt="European patisserie dessert, plated"></div>
+ <div class="reveal"><p class="kick" style="font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--org);font-weight:700">About the Embassy</p>
+  <h2 style="margin-top:14px">Hello, Katy —<br><em>I am Olena</em></h2>
+  <p>Pastry Embassy is the European patisserie café of owner Olena Syrotenko, opening in Katy, Texas. Think of it as a small embassy for the pastry traditions of Europe: a café counter of macarons, pastries and coffee for every day — and an atelier for custom cakes when the day is anything but ordinary.</p>
+  <p>We open our doors on <strong>19 December 2026</strong>. Until then, cake enquiries are welcome by phone or through the form below.</p>
+  <p class="sig">— Olena Syrotenko, owner</p>
+  <div class="facts"><div><b>19 Dec 2026</b><span>Grand opening</span></div><div><b>Katy, TX</b><span>Home of the café</span></div><div><b>~$9</b><span>Custom cake / serving</span></div></div>
+ </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="order">
+ <p class="kick">Order enquiry</p><h2>Tell us about<br><em>your cake</em></h2>
+ <div class="order-grid">
+  <div><p class="lead">Custom cake, tiered wedding cake or a corporate dessert table — send the shape of your celebration and we will reply with next steps. Prefer to talk it through?</p>
+   <a class="phone-big" href="tel:+12814060122">(281) 406-0122</a>
+   <p class="note">Pastry Embassy · Katy, Texas<br>Grand opening 19 December 2026.<br>Custom cakes from ~$9 per serving.</p></div>
+  <form id="orderForm" novalidate>
+   <div class="field"><label for="fName">Your name *</label><input id="fName" required autocomplete="name" placeholder="Full name"></div>
+   <div class="field"><label for="fPhone">Phone *</label><input id="fPhone" required type="tel" autocomplete="tel" placeholder="(555) 000-0000"></div>
+   <div class="field"><label for="fType">I am ordering</label><select id="fType"><option>Custom cake</option><option>Tiered wedding cake</option><option>Corporate dessert table</option><option>Café / macarons / pastries</option><option>Something else</option></select></div>
+   <div class="field"><label for="fDate">Event date</label><input id="fDate" type="date"></div>
+   <div class="field"><label for="fGuests">Servings / guests</label><input id="fGuests" type="number" min="1" placeholder="e.g. 40"></div>
+   <div class="field"><label for="fEst">Guide estimate</label><input id="fEst" readonly placeholder="Add servings for a guide"></div>
+   <div class="field full"><label for="fMsg">About your celebration</label><textarea id="fMsg" placeholder="Flavours you love, colours, theme, anything that helps…"></textarea></div>
+   <div id="formMsg" role="status"></div>
+   <button class="btn solid" type="submit">Send enquiry</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="foot-big">Pastry <em>Embassy</em></div>
+ <div class="foot-row">
+  <span>European patisserie café · Katy, Texas</span>
+  <span>Grand opening 19 December 2026</span>
+  <a href="tel:+12814060122">(281) 406-0122</a>
+  <a href="#order">Order enquiry</a><a href="#top">Back to top ↑</a>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const U=id=>`https://images.unsplash.com/photo-${id}?w=900&q=80&auto=format&fit=crop`;
+/* data */
+const menu=[
+ ["Macarons","1569864358642-9d1684040f43","Crisp shells, soft centres — the Embassy's calling card, in a rotating case of colours.","Café counter"],
+ ["European Pastries","1517433367423-c7e5b0f35086","Layered, laminated and filled pastries in the European café tradition.","Café counter"],
+ ["Coffee","1495474472287-4d71bcdd2085","Espresso drinks poured to sit beside something sweet — or to take with you.","Café counter"],
+ ["Cake by the Slice","1565958011703-44f9829ba187","A changing slice from the atelier, for the days that only need one piece.","Café counter"],
+ ["Custom Cakes","1464349095431-e9a21285b5f3","Celebration cakes made to order, from ~$9 per serving.","Made to order"],
+ ["Dessert Tables","1558961363-fa8fdf82db35","Cakes, macarons and pastries composed as one table for corporate events.","Made to order"]];
+document.getElementById('menuGrid').innerHTML=menu.map(m=>`<article class="card reveal"><div class="ph"><img loading="lazy" src="${U(m[1])}" alt="${m[0]}"></div><div class="bd"><h3>${m[0]}</h3><p>${m[2]}</p><span class="tag">${m[3]}</span></div></article>`).join('');
+const gallery=[["1621303837174-89787a7d4729","Tiered wedding cakes"],["1535141192574-5d4897c12636","Macarons, in colour"],["1578985545062-69928b1d9587","Custom celebration cakes"],["1509042239860-f550ce710b93","Coffee at the counter"],["1551024506-0bccd828d307","Plated desserts"],["1464366400600-7168b8af9bc3","Corporate dessert tables"]];
+document.getElementById('gTrack').innerHTML=gallery.map(g=>`<figure class="g-item"><img loading="lazy" src="${U(g[0])}" alt="${g[1]}"><figcaption>${g[1]}</figcaption></figure>`).join('');
+
+/* loader % */
+let n=0;const ln=document.getElementById('loadNum'),ld=document.getElementById('loader');
+const tick=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*16));ln.textContent=n+'%';
+ if(n>=100){clearInterval(tick);setTimeout(()=>ld.classList.add('done'),180)}},70);
+setTimeout(()=>ld.classList.add('done'),2600);
+
+/* menu overlay + doubled-letter hover feel via italic shift */
+const ov=document.getElementById('overlay'),mb=document.getElementById('menuBtn');
+const setMenu=o=>{ov.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+mb.onclick=()=>setMenu(true);document.getElementById('menuDot').onclick=()=>setMenu(true);
+document.getElementById('closeBtn').onclick=()=>setMenu(false);
+ov.querySelectorAll('a.big').forEach(a=>a.onclick=()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* showcase slider */
+const shows=[
+ ["Macarons<br>&amp; Coffee","1535141192574-5d4897c12636","Pastel macarons","From the<br>café counter"],
+ ["Custom<br>Cakes","1565958011703-44f9829ba187","Strawberry cream cake","From ~$9<br>per serving"],
+ ["Wedding<br>Tiers","1621303837174-89787a7d4729","White tiered wedding cake","Custom tiered<br>wedding cakes"],
+ ["Dessert<br>Tables","1558961363-fa8fdf82db35","Assorted desserts","For corporate<br>events"]];
+let si=0,timer;const dots=document.getElementById('showDots');
+dots.innerHTML=shows.map((_,i)=>`<button class="dot" aria-label="Showcase ${i+1}"></button>`).join('');
+function show(i){si=(i+shows.length)%shows.length;const s=shows[si];
+ const t=document.getElementById('showTitle'),img=document.getElementById('showImg'),st=document.getElementById('showStage');
+ if(window.gsap){gsap.to([t,st],{opacity:0,y:26,duration:.32,ease:'power2.in',onComplete(){apply();gsap.to([t,st],{opacity:1,y:0,duration:.65,ease:'power3.out'})}})}else apply();
+ function apply(){t.innerHTML=s[0];img.src=U(s[1]);img.alt=s[2];document.getElementById('showLeft').innerHTML=s[3];
+  st.style.transform=`rotate(${si%2?8:-9}deg)`;
+  dots.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===si))}}
+function auto(){clearInterval(timer);timer=setInterval(()=>show(si+1),5200)}
+document.getElementById('showNext').onclick=()=>{show(si+1);auto()};
+document.getElementById('showPrev').onclick=()=>{show(si-1);auto()};
+dots.querySelectorAll('.dot').forEach((d,i)=>d.onclick=()=>{show(i);auto()});
+show(0);auto();
+
+/* gallery arrows + drag */
+const gt=document.getElementById('gTrack'),step=()=>Math.min(innerWidth*.76,900);
+document.getElementById('gNext').onclick=()=>gt.scrollBy({left:step(),behavior:'smooth'});
+document.getElementById('gPrev').onclick=()=>gt.scrollBy({left:-step(),behavior:'smooth'});
+let drag=null;gt.addEventListener('pointerdown',e=>drag={x:e.clientX,l:gt.scrollLeft});
+addEventListener('pointermove',e=>{if(drag)gt.scrollLeft=drag.l-(e.clientX-drag.x)});
+addEventListener('pointerup',()=>drag=null);
+
+/* servings estimator */
+const sv=document.getElementById('servings'),co=document.getElementById('calcOut');
+const updCalc=()=>co.textContent=`${sv.value} servings ≈ $${(sv.value*9).toLocaleString()}`;
+sv.addEventListener('input',updCalc);updCalc();
+const fg=document.getElementById('fGuests'),fe=document.getElementById('fEst');
+fg.addEventListener('input',()=>{const v=+fg.value;fe.value=v>0?`≈ $${(v*9).toLocaleString()} at ~$9/serving`:''});
+
+/* form: honest sample behaviour, no invented inbox */
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();
+ const name=document.getElementById('fName').value.trim(),phone=document.getElementById('fPhone').value.trim(),msg=document.getElementById('formMsg');
+ msg.style.display='block';
+ if(!name||!phone){msg.innerHTML='Please add your <strong>name and phone number</strong> so the Embassy can call you back.';return}
+ const type=document.getElementById('fType').value;
+ msg.innerHTML=`Thank you, <strong>${name.replace(/</g,'&lt;')}</strong> — your ${type.toLowerCase()} enquiry is noted on this sample page. To place it for real, call the Embassy at <a href="tel:+12814060122">(281) 406-0122</a> and mention your date${fg.value?` and ${fg.value} servings`:''}.`});
+
+/* smooth scroll + motion (reference: smooth scrolling, scroll reveals, parallax floats) */
+try{
+ if(window.Lenis&&window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const lenis=new Lenis({lerp:.09,smoothWheel:true});
+  lenis.on('scroll',()=>window.ScrollTrigger&&ScrollTrigger.update());
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+   const el=document.querySelector(a.getAttribute('href'));if(el){e.preventDefault();lenis.scrollTo(el,{offset:-70})}}));
+ }
+ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',
+   scrollTrigger:{trigger:el,start:'top 88%'}}));
+  document.querySelectorAll('[data-float]').forEach((el,i)=>{
+   gsap.to(el,{y:i%2?-70:-110,rotation:i===1?9:(i?-19:17),ease:'none',
+    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+   gsap.to(el,{y:'+=14',duration:2.6+i*.5,yoyo:true,repeat:-1,ease:'sine.inOut',delay:i*.4})});
+  gsap.from('.hero-copy > *',{opacity:0,y:44,duration:1.05,stagger:.12,ease:'power3.out',delay:.55});
+  gsap.to('.dome-wrap',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ }else document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none'});
+}catch(err){document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none'})}
+</script></body></html>
